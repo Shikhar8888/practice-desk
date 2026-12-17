@@ -1,5 +1,6 @@
 """HTTP API + static UI. Every client-scoped route goes through core.client_for / core.doc_for."""
 import json
+import os
 import logging
 import statistics
 import time
@@ -324,7 +325,7 @@ def api_metrics(u=Depends(user)):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "rev": os.getenv("RENDER_GIT_COMMIT", "")[:7]}  # which build is live
 
 
 app.mount("/", StaticFiles(directory=config.ROOT / "static", html=True), name="static")
