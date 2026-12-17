@@ -24,6 +24,7 @@ ALLOW_FAULT_INJECTION = os.environ.get("ALLOW_FAULT_INJECTION", "1") == "1"
 
 # Extraction
 OCR_DPI = 150
+OCR_DET_MAX_PX = int(os.getenv("OCR_DET_MAX_PX", "0"))  # 0 = detect at full size; detection memory grows ~100 B per pixel
 LOW_CONF = 0.85
 
 # Search / answers

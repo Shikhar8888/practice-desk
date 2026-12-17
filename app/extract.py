@@ -45,6 +45,12 @@ def ocr_engine():
             if en_rec.exists():  # English recogniser keeps word spacing; default model is zh+en
                 kw = {"rec_model_path": str(en_rec), "rec_keys_path": str(config.MODELS_DIR / "en_dict.txt")}
             _ocr = RapidOCR(**kw)
+            if config.OCR_DET_MAX_PX > 0:
+                # shortcut: patches rapidocr-onnxruntime 1.4.4 internals (pinned); detect on a downscaled copy,
+                # recognise from full-size crops. Replace if the library gains a real max-side option.
+                from rapidocr_onnxruntime.ch_ppocr_det.utils import DetPreProcess
+                det = _ocr.text_det
+                det.get_preprocess = lambda _wh: DetPreProcess(config.OCR_DET_MAX_PX, "max", det.mean, det.std)
         return _ocr
 
 
