@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: practice-desk
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEMO_PASSWORD   # entered in the Render dashboard, never committed
+        sync: false
+      - key: WORKERS         # free plan has 512 MB RAM; one OCR worker keeps it under that
+        value: "1"

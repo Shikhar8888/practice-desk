@@ -152,7 +152,7 @@ Autoscaling: OCR workers scale on `oldest_queued_age` and depth per stage, not o
 | Concern | Prototype (deployed) | Production |
 |---|---|---|
 | Jobs | `documents` table as a durable queue, atomic claim + lease, in-process worker threads | Postgres outbox → SQS/Redis Streams per stage, workers in separate deployments |
-| Persistence | SQLite + files on the container disk. Hugging Face free Spaces have **ephemeral disk**: a restart reseeds the demo | Postgres + S3 with backups |
+| Persistence | SQLite + files on the container disk. Render free instances have **ephemeral disk** and sleep after 15 min idle: a restart reseeds the demo | Postgres + S3 with backups |
 | Auth | email + password (scrypt), bearer sessions in sessionStorage | SSO/OIDC, MFA, invitations by email |
 | Secrets | env vars on the host (`GEMINI_API_KEY`, `DEMO_PASSWORD`) | Secret manager |
 | Observability | `/api/metrics`, `job_events` audit log | Prometheus + OpenTelemetry traces + alerting |

@@ -64,5 +64,5 @@ Indexing swaps chunks and flips the document to Ready in one transaction and bum
 2. **Handwriting.** OCR of handwriting is only as good as PP-OCR. A misread with high confidence (for example "recd" read as "reca") cannot be detected and is shown as text. Truly illegible ink is flagged.
 3. **Tables without header keywords** (e.g. unlabeled columns) are transcribed row-wise with `|` separators but not turned into structured line items.
 4. **Rule-based answering** covers supplier, manufacturer, GSTIN, bill-to and clause lookup. Other relationship questions fall back to passage retrieval; the optional LLM improves wording but not coverage.
-5. **Demo hosting**: Hugging Face free Spaces have ephemeral disk. A restart wipes uploads and reseeds the demo tenants (see README).
+5. **Demo hosting**: Render free instances have ephemeral disk and sleep after 15 minutes idle (first request then takes about a minute). A restart wipes uploads and reseeds the demo tenants (see README).
 6. **Fixtures**: the official fixtures ZIP was not available to me, so the demo uses synthetic fixtures built to the brief's description (`scripts/make_fixtures.py`). The pipeline is not tied to them (see E4). Dropping the real files into a workspace through the UI exercises the same code.
