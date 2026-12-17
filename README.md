@@ -7,7 +7,7 @@ A small, end-to-end multi-tenant SaaS:
 
 | | |
 |---|---|
-| **Live demo** | `LIVE_DEMO_URL` (demo logins are in the private submission form) |
+| **Live demo** | https://practice-desk-cd5r.onrender.com (free tier: first visit after 15 min idle takes ~1 min to wake, then ~1 min to re-process the demo documents. Demo password is in the private submission form) |
 | **High-level design** | [`HLD/`](HLD/README.md): system diagram with firm/client boundaries, scale assumptions, capacity plan, backlog signals, OCR fairness, cost trade-offs |
 | **Low-level design** | [`LLD/`](LLD/README.md): API and output contracts, data model, access checks, job states, retry/dedup rules, citation mapping, upload-to-search sequence |
 | **Evaluation** | [`EVALUATION.md`](EVALUATION.md) (14 repeatable checks + implementation note + limitations) and [`EVALUATION_RESULTS.md`](EVALUATION_RESULTS.md) (latest run) |
