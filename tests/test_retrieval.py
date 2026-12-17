@@ -93,3 +93,11 @@ def test_cache_is_scoped_per_workspace(client, h, ids):
 def test_chat_history_is_per_client(client, h, ids):
     hist = client.get(f"/api/clients/{ids['clients']['Juniper Transit']}/chat", headers=h["asha"]).json()
     assert hist and all("Orion" not in m["content"] for m in hist)
+
+
+def test_same_steel_wording_works_in_both_workspaces(client, h, ids):
+    q = "Who supplied our steel stock?"  # Juniper's line says "steel stock", Meridian's does not
+    m = ask(client, h["vikram"], ids["clients"]["Meridian Venue Works"], q)
+    j = ask(client, h["asha"], ids["clients"]["Juniper Transit"], q)
+    assert "Orion Metals Distribution Pvt Ltd" in m["answer"] and "Kaveri" not in m["answer"]
+    assert "Kaveri Steel Traders" in j["answer"] and "Orion" not in j["answer"]

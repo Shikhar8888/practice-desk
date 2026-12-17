@@ -79,8 +79,13 @@ def intent(sq):
 
 
 # ----------------------------------------------------------------------------- matching helpers
+GENERIC_ITEM_WORDS = {"stock", "goods", "item", "items", "material", "materials", "product", "products", "supplies"}
+
+
 def item_terms(item):
     toks = [t for t in re.findall(r"[a-z0-9]+", item.lower()) if t not in search.STOP]
+    # "steel stock" asks about steel: a generic word must not have to appear on the invoice line
+    toks = [t for t in toks if t not in GENERIC_ITEM_WORDS] or toks
     return [search.SYNONYMS.get(t, [t]) for t in toks]
 
 
