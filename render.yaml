@@ -7,9 +7,3 @@ services:
     envVars:
       - key: DEMO_PASSWORD   # entered in the Render dashboard, never committed
         sync: false
-      - key: WORKERS         # free plan has 512 MB RAM; one OCR worker keeps it under that
-        value: "1"
-      - key: OCR_DET_MAX_PX  # OCR text detection on a 1280 px copy: peak ~370 MB instead of ~550 MB
-        value: "1280"
-      - key: MALLOC_ARENA_MAX  # fewer glibc arenas, less fragmentation across OCR jobs
-        value: "2"
