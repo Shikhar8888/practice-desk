@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Desk</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header id="top">
+  <div class="brand">Practice Desk</div>
+  <div id="context" class="context hidden">
+    <label>Firm <select id="firmSel"></select></label>
+    <label>Client <select id="clientSel"></select></label>
+    <span id="ctxBadge" class="badge"></span>
+  </div>
+  <div id="who" class="who hidden"><span id="whoName"></span> <button id="logoutBtn" class="link">Log out</button></div>
+</header>
+
+<main>
+  <section id="auth" class="hidden">
+    <div class="cards">
+      <form id="loginForm" class="card">
+        <h2>Log in</h2>
+        <input name="email" type="email" placeholder="Email" required autocomplete="username">
+        <input name="password" type="password" placeholder="Password" required autocomplete="current-password">
+        <button>Log in</button>
+        <p class="muted small">Each browser tab keeps its own session, so you can sign in as two people side by side.</p>
+        <p class="err" id="loginErr"></p>
+      </form>
+      <form id="signupForm" class="card">
+        <h2>Start a practice</h2>
+        <input name="firm_name" placeholder="Practice / firm name" required>
+        <input name="name" placeholder="Your name">
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password (8+ chars)" required minlength="8">
+        <button>Create practice</button>
+        <p class="muted small">Signing up creates a new, empty firm that you own. It never grants access to an existing firm.</p>
+        <p class="err" id="signupErr"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+    <nav class="tabs">
+      <button data-tab="docs" class="active">Documents</button>
+      <button data-tab="inspect">Inspect extraction</button>
+      <button data-tab="ask">Ask</button>
+      <button data-tab="team" class="adminOnly">Team &amp; clients</button>
+      <button data-tab="ops">Ops</button>
+    </nav>
+    <div id="noClient" class="card hidden">You have no client workspace yet. Owners and admins can create one under <b>Team &amp; clients</b>.</div>
+
+    <div class="tab" id="tab-docs">
+      <form id="uploadForm" class="card row">
+        <input type="file" id="files" multiple accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required>
+        <label class="small">Simulate
+          <select name="simulate"><option value="">no fault</option><option value="transient_indexing">transient indexing error (1st attempt)</option><option value="transient_extraction">transient extraction error (1st attempt)</option><option value="permanent_indexing">indexing outage (all attempts)</option></select>
+        </label>
+        <button>Upload</button>
+        <span class="muted small">PDF, PNG, JPEG · up to 25 MB and 60 pages each · 20 files per batch</span>
+      </form>
+      <div id="uploadMsg" class="small"></div>
+      <table class="grid" id="docTable"><thead><tr><th>Document</th><th>Status</th><th>Pages</th><th>Attempts</th><th>Last error</th><th></th></tr></thead><tbody></tbody></table>
+      <div id="events" class="card hidden"></div>
+    </div>
+
+    <div class="tab hidden" id="tab-inspect">
+      <div class="row"><select id="inspectDoc"></select>
+        <button id="prevPage">&larr;</button><span id="pageInfo"></span><button id="nextPage">&rarr;</button>
+        <a id="dlJson" class="button" href="#">Download JSON</a> <a id="dlClient" class="button" href="#">Export client JSON</a></div>
+      <div class="split">
+        <div class="pagewrap" id="pageWrap"><img id="pageImg" alt="page"><div id="overlays"></div></div>
+        <div class="side">
+          <nav class="subtabs"><button data-sub="trans" class="active">Transcription</button><button data-sub="struct">Structured</button><button data-sub="warn">Warnings &amp; flags</button></nav>
+          <pre id="sub-trans" class="sub"></pre>
+          <div id="sub-struct" class="sub hidden"></div>
+          <div id="sub-warn" class="sub hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab hidden" id="tab-ask">
+      <div id="indexNote" class="small muted"></div>
+      <div id="chatLog" class="chatlog"></div>
+      <form id="askForm" class="row">
+        <select id="scope"><option value="">All ready documents</option></select>
+        <input id="question" placeholder="Ask about this client's documents…" autocomplete="off" required>
+        <button>Ask</button>
+      </form>
+      <div id="examples" class="small"></div>
+    </div>
+
+    <div class="tab hidden" id="tab-team">
+      <div class="cards">
+        <form id="clientForm" class="card"><h3>New client workspace</h3><input name="name" placeholder="Client name" required><button>Create</button></form>
+        <form id="memberForm" class="card"><h3>Invite / add person</h3>
+          <input name="email" type="email" placeholder="Email" required><input name="name" placeholder="Name">
+          <select name="role"><option value="accountant">Accountant</option><option value="admin">Admin</option><option value="client">Client user</option></select>
+          <select name="client_id" id="memberClient"><option value="">(assign to client…)</option></select>
+          <input name="password" type="password" placeholder="Temporary password (new accounts)">
+          <button>Add</button><p class="err" id="memberErr"></p></form>
+      </div>
+      <table class="grid" id="memberTable"></table>
+    </div>
+
+    <div class="tab hidden" id="tab-ops"><pre id="metrics"></pre></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modalbox">
+  <button class="close" id="modalClose">×</button>
+  <div id="modalBody"></div>
+</div></div>
+<script src="/app.js"></script>
+</body>
+</html>

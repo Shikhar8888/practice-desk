@@ -1,0 +1,13 @@
+fastapi==0.168.1
+starlette==1.10.0
+uvicorn[standard]==0.58.0
+python-multipart==0.0.35
+pydantic==2.14.4
+pymupdf==2.2
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+pillow==13.0.0
+numpy==2.5.5
+# tests
+pytest==9.2.0
+httpx==0.29.0
