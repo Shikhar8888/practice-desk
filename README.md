@@ -81,7 +81,7 @@ python scripts/make_fixtures.py   # regenerate the synthetic fixtures (fixtures/
 | `DEMO_PASSWORD` | unset | seed demo firms/users/fixtures on an empty DB |
 | `DATA_DIR` | `./data` | SQLite DB + uploaded files |
 | `WORKERS` | 2 | background worker threads |
-| `OCR_DET_MAX_PX` | 0 | longest side used for OCR text detection (0 = full size). The Dockerfile sets 1280 (and WORKERS=1) for 512 MB hosts: detection peak drops from ~550 MB to ~370 MB, all 14 eval checks still pass |
+| `OCR_DET_MAX_PX` | 0 | longest side used for OCR text detection (0 = full size). The Dockerfile sets 960 (and WORKERS=1) for 512 MB hosts: the full demo seed peaks at ~310 MB instead of ~550 MB, all 14 eval checks still pass |
 | `PER_FIRM_CONCURRENCY` | 1 | max simultaneously processing jobs per firm |
 | `MAX_ATTEMPTS`, `RETRY_BASE_SECONDS` | 3, 2 | retry limit and exponential backoff base |
 | `MAX_FILE_MB`, `MAX_PAGES`, `MAX_DOCS_PER_CLIENT` | 25, 60, 100 | input limits |
