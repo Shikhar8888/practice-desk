@@ -82,6 +82,7 @@ python scripts/make_fixtures.py   # regenerate the synthetic fixtures (fixtures/
 | `DATA_DIR` | `./data` | SQLite DB + uploaded files |
 | `WORKERS` | 2 | background worker threads |
 | `OCR_DET_MAX_PX` | 0 | longest side used for OCR text detection (0 = full size). The Dockerfile sets 960 (and WORKERS=1) for 512 MB hosts: the full demo seed peaks at ~310 MB instead of ~550 MB, all 14 eval checks still pass |
+| `OCR_THREADS` | 0 | OCR threads (0 = one per visible core). The Dockerfile sets 1: on a shared host the container sees every core, and one thread per core took the seed to 706 MB vs 316 MB with one thread |
 | `PER_FIRM_CONCURRENCY` | 1 | max simultaneously processing jobs per firm |
 | `MAX_ATTEMPTS`, `RETRY_BASE_SECONDS` | 3, 2 | retry limit and exponential backoff base |
 | `MAX_FILE_MB`, `MAX_PAGES`, `MAX_DOCS_PER_CLIENT` | 25, 60, 100 | input limits |

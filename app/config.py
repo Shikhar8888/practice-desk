@@ -25,6 +25,7 @@ ALLOW_FAULT_INJECTION = os.environ.get("ALLOW_FAULT_INJECTION", "1") == "1"
 # Extraction
 OCR_DPI = 150
 OCR_DET_MAX_PX = int(os.getenv("OCR_DET_MAX_PX", "0"))  # 0 = detect at full size; detection memory grows ~100 B per pixel
+OCR_THREADS = int(os.getenv("OCR_THREADS", "0"))  # 0 = one per visible core; on shared hosts that is the whole machine, and each adds memory
 LOW_CONF = 0.85
 
 # Search / answers

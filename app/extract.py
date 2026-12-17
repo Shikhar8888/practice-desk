@@ -44,6 +44,8 @@ def ocr_engine():
             kw = {}
             if en_rec.exists():  # English recogniser keeps word spacing; default model is zh+en
                 kw = {"rec_model_path": str(en_rec), "rec_keys_path": str(config.MODELS_DIR / "en_dict.txt")}
+            if config.OCR_THREADS > 0:
+                kw.update(intra_op_num_threads=config.OCR_THREADS, inter_op_num_threads=1)
             _ocr = RapidOCR(**kw)
             if config.OCR_DET_MAX_PX > 0:
                 # shortcut: patches rapidocr-onnxruntime 1.4.4 internals (pinned); detect on a downscaled copy,
